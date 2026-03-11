@@ -1,0 +1,57 @@
+/* Import the Indie Flower font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Optimistic yellow background with a slight pattern */
+    background-color: #fcf6e5;
+    background-image: radial-gradient(#d4b47d 0.5px, #fcf6e5 0.5px);
+    background-size: 10px 10px;
+    
+    /* Center the contents vertically and horizontally */
+    font-family: sans-serif; /* Fallback font */
+}
+
+.quote-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    /* Soft shadow to make it pop like a card */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    /* Make the card slightly imperfect/tilted for a playful look */
+    transform: rotate(-1.5deg);
+    border: 3px solid #333;
+}
+
+h1 {
+    /* Apply the handwritten font here */
+    font-family: 'Indie Flower', cursive;
+    
+    font-size: 2.2rem;
+    color: #2c3e50;
+    line-height: 1.5;
+    text-align: center;
+    margin: 0;
+    font-weight: 400; /* Indie Flower looks best at standard weight */
+}
+
+/* Remove the default link underline and color */
+.quote-link {
+    text-decoration: none;
+    color: inherit;
+    display: block; /* Makes the link behave like a container */
+}
+
+/* Add a hover effect so the user knows it's clickable */
+.quote-card:hover {
+    transform: rotate(0deg) scale(1.02); /* Straightens and grows slightly */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}

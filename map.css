@@ -2,6 +2,12 @@
             --moto-orange: #ff5722;
             --dark-green: #1e2c20;
             --glass-bg: rgba(30, 44, 32, 0.85);
+               --orange: #ff5722;
+    --dark: #0f120f;
+    --card-bg: #1a1f1a;
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.7);
+    --glass: rgba(255, 255, 255, 0.03);
         }
 
         body,
@@ -109,35 +115,44 @@
             color: white;
         }
 
-        /* 2. ADD THIS TO YOUR CSS */
-        .topnav {
-            background-color: #1e2c20;
-            overflow: hidden;
-            position: relative;
-            /* This ensures it stays at the top of the page */
-            z-index: 2000;
-            /* This ensures it sits ABOVE the map and the cards */
-        }
+     .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 5%;
+    background: rgba(15, 18, 15, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
 
-        .topnav a {
-            float: left;
-            display: block;
-            color: #f2f2f2;
-            text-align: center;
-            padding: 14px 16px;
-            text-decoration: none;
-            font-size: 17px;
-        }
+.nav-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        .topnav a:hover {
-            background-color: #ddd;
-            color: black;
-        }
+.logo {
+    font-family: 'Archivo Black', sans-serif;
+    letter-spacing: 1px;
+    color: var(--orange);
+}
 
-        .topnav a.active {
-            background-color: #ff5722;
-            color: white;
-        }
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--orange);
+}
 
         .card.highlight-card {
             border-left: 8px solid #ff0000;

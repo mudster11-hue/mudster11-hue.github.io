@@ -1,0 +1,265 @@
+/* =========================
+   VARIABLES & RESET
+   ========================= */
+:root {
+    --orange: #ff5722;
+    --dark: #0f120f;
+    --card-bg: #1a1f1a;
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.7);
+    --glass: rgba(255, 255, 255, 0.03);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* =========================
+   NAVBAR (Glassmorphism)
+   ========================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 5%;
+    background: rgba(15, 18, 15, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.nav-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Archivo Black', sans-serif;
+    letter-spacing: 1px;
+    color: var(--orange);
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--orange);
+}
+
+/* =========================
+   HERO SECTION
+   ========================= */
+.hero {
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: black;
+}
+
+#heroVideo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+}
+
+.hero-overlay {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.hero-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    line-height: 0.9;
+    margin-bottom: 30px;
+}
+
+.accent {
+    color: var(--orange);
+    display: block;
+}
+
+.cta-btn {
+    padding: 18px 40px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    font-family: 'Archivo Black', sans-serif;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.cta-btn:hover {
+    transform: scale(1.05);
+    background: #e64a19;
+}
+
+/* =========================
+   GRID LAYOUT
+   ========================= */
+.grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 5%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+
+
+.card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--orange);
+}
+
+.card-label {
+    color: var(--orange);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    font-family: 'Archivo Black', sans-serif;
+    margin-bottom: 15px;
+}
+
+.image-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.image-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.active-card {
+    background: var(--orange);
+}
+
+.active-card h2, .active-card p {
+    color: white;
+}
+
+.btn-small {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: white;
+    color: black;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.footer {
+    text-align: center;
+    padding: 60px;
+    opacity: 0.5;
+    font-size: 0.8rem;
+}
+
+/* =========================
+   NEW PROFILE CARD STYLES
+   ========================= */
+.profile-card {
+    display: flex;
+    flex-direction: column; /* Stacks image on top of text */
+    gap: 25px;
+    padding: 30px; /* Slightly tighter padding for the combined card */
+}
+
+.profile-image-wrapper {
+    width: 100%;
+    height: 250px; /* Fixed height for the photo part */
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid var(--orange);
+}
+
+.profile-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.profile-card:hover img {
+    transform: scale(1.05); /* Subtle zoom when hovering the card */
+}
+
+/* =========================
+   BUTTON VARIATIONS
+   ========================= */
+.btn-small-outline {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 25px;
+    border: 2px solid var(--orange);
+    color: var(--orange);
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-small-outline:hover {
+    background: var(--orange);
+    color: white;
+}
+
+.text-link {
+    color: var(--orange);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
